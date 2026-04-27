@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tea & Coffee Shop</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f5f5f5;
+    }
+
+    header {
+        background: #6b3e26;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        animation: fadeIn 2s;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        background: #3e2723;
+    }
+
+    nav button {
+        background: none;
+        border: none;
+        color: white;
+        padding: 15px 20px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    nav button:hover {
+        background: #ff9800;
+        transform: scale(1.1);
+    }
+
+    section {
+        display: none;
+        padding: 20px;
+        animation: fadeIn 1s;
+    }
+
+    .active {
+        display: block;
+    }
+
+    .menu-item {
+        background: white;
+        margin: 10px;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    .menu-item:hover {
+        transform: translateY(-5px);
+    }
+
+    button.order-btn {
+        background: #6b3e26;
+        color: white;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .payment {
+        margin-top: 20px;
+    }
+
+    .qr {
+        margin-top: 15px;
+        display: none;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☕ Tea & Coffee Shop</h1>
+</header>
+
+<nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('menu')">Menu</button>
+    <button onclick="showSection('order')">Your Order</button>
+    <button onclick="showSection('cart')">Cart</button>
+</nav>
+
+<section id="home" class="active">
+    <h2>Welcome!</h2>
+    <p>Enjoy the best tea & coffee in town ☕</p>
+</section>
+
+<section id="menu">
+    <h2>Menu</h2>
+
+    <div class="menu-item">
+        <h3>Tea - ₹20</h3>
+        <button class="order-btn" onclick="addToCart('Tea')">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <h3>Coffee - ₹40</h3>
+        <button class="order-btn" onclick="addToCart('Coffee')">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <h3>Cold Coffee - ₹80</h3>
+        <button class="order-btn" onclick="addToCart('Cold Coffee')">Order</button>
+    </div>
+
+</section>
+
+<section id="order">
+    <h2>Your Order</h2>
+    <ul id="orderList"></ul>
+</section>
+
+<section id="cart">
+    <h2>Cart & Payment</h2>
+    <p>Select Payment Method:</p>
+
+    <button onclick="payCash()">Cash</button>
+    <button onclick="payOnline()">Online</button>
+
+    <div class="payment" id="paymentMsg"></div>
+
+    <div class="qr" id="qrCode">
+        <p>Scan to Pay:</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=UPI-PAYMENT" alt="QR Code">
+    </div>
+</section>
+
+<script>
+    let cart = [];
+
+    function showSection(sectionId) {
+        document.querySelectorAll("section").forEach(sec => {
+            sec.classList.remove("active");
+        });
+        document.getElementById(sectionId).classList.add("active");
+    }
+
+    function addToCart(item) {
+        cart.push(item);
+        updateOrder();
+    }
+
+    function updateOrder() {
+        let list = document.getElementById("orderList");
+        list.innerHTML = "";
+        cart.forEach(item => {
+            let li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+        });
+    }
+
+    function payCash() {
+        document.getElementById("paymentMsg").innerText = "Pay with Cash at Counter";
+        document.getElementById("qrCode").style.display = "none";
+    }
+
+    function payOnline() {
+        document.getElementById("paymentMsg").innerText = "Scan QR to Pay Online";
+        document.getElementById("qrCode").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
